@@ -1,14 +1,17 @@
-"""Sync torchinz/spotify-adblock-sync to a Surge RULE-SET file.
-
+"""
+Sync torchinz/spotify-adblock-sync to a Surge RULE-SET file.
 Upstream is a plain domain list (one per line, `#` lines are comments).
 Surge needs each domain as `DOMAIN-SUFFIX,<domain>`, comments are kept as-is.
 """
+
 from __future__ import annotations
 
 import urllib.request
 from pathlib import Path
 
-UPSTREAM_URL: str = "https://raw.githubusercontent.com/torchinz/spotify-adblock-sync/main/dist/spotify-ads.txt"
+UPSTREAM_URL: str = (
+    "https://raw.githubusercontent.com/Isaaker/Spotify-AdsList/main/Lists/pi-hole.txt"
+)
 OUTPUT_PATH: Path = Path(__file__).resolve().parent.parent / "surge-rules.list"
 
 
